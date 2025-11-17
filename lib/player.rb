@@ -2,8 +2,7 @@
 class Player
   attr_reader :name, :player_id
 
-  def initialize(name, player_id)
-    @name = name
+  def initialize(player_id)
     @player_id = player_id
   end
 
