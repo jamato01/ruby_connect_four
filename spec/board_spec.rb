@@ -11,7 +11,7 @@ describe Board do
 
       it 'places the piece in the bottom row' do
         empty_board.place(1, 4)
-        expect(empty_board.grid[3][0]).to eq(1)
+        expect(empty_board.grid[5][3]).to eq(1)
       end
 
       it 'returns the player id' do
@@ -19,24 +19,23 @@ describe Board do
       end
     end
 
-    context 'when there is already pieces in that column' do
+    context 'when there are already pieces in that column' do
       subject(:column_board) { described_class.new }
 
       before do
         column_grid = [
-          [nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil],
-          [1, 2, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil]
+          [nil, nil, nil, nil, nil, nil, nil],
+          [nil, nil, nil, nil, nil, nil, nil],
+          [nil, nil, nil, nil, nil, nil, nil],
+          [nil, nil, nil, nil, nil, nil, nil],
+          [nil, nil, nil, 2, nil, nil, nil],
+          [nil, nil, nil, 1, nil, nil, nil]
         ]
         column_board.instance_variable_set(:@grid, column_grid)
       end
       it 'places the piece on top of the column' do
         column_board.place(1, 4)
-        expect(column_board.grid[3][2]).to eq(1)
+        expect(column_board.grid[3][3]).to eq(1)
       end
 
       it 'returns the player id' do
@@ -49,26 +48,24 @@ describe Board do
 
       before do
         full_grid = [
-          [nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil],
-          [1, 2, 1, 2, 1, 2],
-          [nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil]
+          [nil, nil, nil, 2, nil, nil, nil],
+          [nil, nil, nil, 1, nil, nil, nil],
+          [nil, nil, nil, 2, nil, nil, nil],
+          [nil, nil, nil, 1, nil, nil, nil],
+          [nil, nil, nil, 2, nil, nil, nil],
+          [nil, nil, nil, 1, nil, nil, nil]
         ]
         full_board.instance_variable_set(:@grid, full_grid)
       end
 
       it 'does not update the board' do
         full_grid = [
-          [nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil],
-          [1, 2, 1, 2, 1, 2],
-          [nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil]
+          [nil, nil, nil, 2, nil, nil, nil],
+          [nil, nil, nil, 1, nil, nil, nil],
+          [nil, nil, nil, 2, nil, nil, nil],
+          [nil, nil, nil, 1, nil, nil, nil],
+          [nil, nil, nil, 2, nil, nil, nil],
+          [nil, nil, nil, 1, nil, nil, nil]
         ]
         full_board.place(1, 4)
         expect(full_board.grid).to eq(full_grid)
