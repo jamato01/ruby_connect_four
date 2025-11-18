@@ -1,13 +1,14 @@
 # This class creates a player to play Connect Four
 class Player
-  attr_reader :name, :player_id
+  attr_reader :name, :id
 
-  def initialize(player_id)
-    @player_id = player_id
+  def initialize(id)
+    @id = id
   end
 
-  def verify_input(number)
-    return number if number.match?(/^[1-7]$/)
+  def verify_input
+    number = player_input
+    return number.to_i if number.match?(/^[1-7]$/)
   end
 
   private
