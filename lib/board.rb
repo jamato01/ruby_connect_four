@@ -20,6 +20,7 @@ class Board
   end
 
   def to_s
+    puts "\n"
     puts (1..7).to_a.join(' ')
     grid.each do |column|
       puts "|#{column.join('|')}|"
