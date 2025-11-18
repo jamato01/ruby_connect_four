@@ -1,22 +1,39 @@
 # This class runs a Connect Four game
 class Game
+  attr_reader :x_player, :o_player, :board, :current_player
 
-  def initialize
-    @red_player = Player.new(1)
-    @yellow_player = Player.new(2)
-    @board = Board.new
+  def initialize(player_one = Player.new('X'), player_two = Player.new('O'), new_board = Board.new)
+    @x_player = player_one
+    @o_player = player_two
+    @current_player = x_player
+    @board = new_board
   end
 
   def game_start
-    
+    turn_order until game_win? || game_tie?
+    final_message
   end
 
   def turn_order
-    
+    player_turn(current_player)
+  end
+
+  def switch_players
+    @current_player = current_player == x_player ? o_player : x_player
   end
 
   def player_turn(player)
-    
+    loop do
+      board.to_s
+      player_input = player.verify_input
+      placed_piece = board.place(player.id, player_input)
+      if placed_piece
+        switch_players
+        break
+      end
+
+      puts 'Invalid input!'
+    end
   end
 
   def game_win?
@@ -25,5 +42,9 @@ class Game
 
   def game_tie?
     
+  end
+
+  def final_message
+
   end
 end
