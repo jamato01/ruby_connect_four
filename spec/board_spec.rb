@@ -6,6 +6,12 @@ describe Board do
   end
 
   describe '#place' do
+    context 'when the input is nil' do
+      subject(:nil_board) { described_class.new }
+      it 'returns nil' do
+        expect(nil_board.place('X', nil)).to be_nil
+      end
+    end
     context 'when there are no pieces in the row' do
       subject(:empty_board) { described_class.new }
 

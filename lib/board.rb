@@ -7,6 +7,8 @@ class Board
   end
 
   def place(piece, column)
+    return nil if column.nil?
+
     column_index = column - 1
     5.downto(0) do |row_index|
       if grid[row_index][column_index] == ' '
