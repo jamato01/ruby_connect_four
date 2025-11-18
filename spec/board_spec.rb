@@ -23,14 +23,9 @@ describe Board do
       subject(:column_board) { described_class.new }
 
       before do
-        column_grid = [
-          [nil, nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, nil, nil, nil, nil],
-          [nil, nil, nil, 2, nil, nil, nil],
-          [nil, nil, nil, 1, nil, nil, nil]
-        ]
+        column_grid = Array.new(6) { Array.new(7, ' ') }
+        column_grid[5][3] = 1
+        column_grid[4][3] = 2
         column_board.instance_variable_set(:@grid, column_grid)
       end
       it 'places the piece on top of the column' do
@@ -47,26 +42,24 @@ describe Board do
       subject(:full_board) { described_class.new }
 
       before do
-        full_grid = [
-          [nil, nil, nil, 2, nil, nil, nil],
-          [nil, nil, nil, 1, nil, nil, nil],
-          [nil, nil, nil, 2, nil, nil, nil],
-          [nil, nil, nil, 1, nil, nil, nil],
-          [nil, nil, nil, 2, nil, nil, nil],
-          [nil, nil, nil, 1, nil, nil, nil]
-        ]
+        full_grid = Array.new(6) { Array.new(7, ' ') }
+        full_grid[5][3] = 1
+        full_grid[4][3] = 2
+        full_grid[3][3] = 1
+        full_grid[2][3] = 2
+        full_grid[1][3] = 1
+        full_grid[0][3] = 2
         full_board.instance_variable_set(:@grid, full_grid)
       end
 
       it 'does not update the board' do
-        full_grid = [
-          [nil, nil, nil, 2, nil, nil, nil],
-          [nil, nil, nil, 1, nil, nil, nil],
-          [nil, nil, nil, 2, nil, nil, nil],
-          [nil, nil, nil, 1, nil, nil, nil],
-          [nil, nil, nil, 2, nil, nil, nil],
-          [nil, nil, nil, 1, nil, nil, nil]
-        ]
+        full_grid = Array.new(6) { Array.new(7, ' ') }
+        full_grid[5][3] = 1
+        full_grid[4][3] = 2
+        full_grid[3][3] = 1
+        full_grid[2][3] = 2
+        full_grid[1][3] = 1
+        full_grid[0][3] = 2
         full_board.place(1, 4)
         expect(full_board.grid).to eq(full_grid)
       end

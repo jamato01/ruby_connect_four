@@ -3,20 +3,13 @@ class Board
   attr_reader :grid
 
   def initialize
-    @grid = [
-      [nil, nil, nil, nil, nil, nil, nil],
-      [nil, nil, nil, nil, nil, nil, nil],
-      [nil, nil, nil, nil, nil, nil, nil],
-      [nil, nil, nil, nil, nil, nil, nil],
-      [nil, nil, nil, nil, nil, nil, nil],
-      [nil, nil, nil, nil, nil, nil, nil]
-    ]
+    @grid = Array.new(6) { Array.new(7, ' ') }
   end
 
   def place(piece, column)
     column_index = column - 1
     5.downto(0) do |row_index|
-      if grid[row_index][column_index].nil?
+      if grid[row_index][column_index] == ' '
         grid[row_index][column_index] = piece
         return piece
       end
