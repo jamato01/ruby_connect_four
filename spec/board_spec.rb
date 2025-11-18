@@ -10,12 +10,12 @@ describe Board do
       subject(:empty_board) { described_class.new }
 
       it 'places the piece in the bottom row' do
-        empty_board.place(1, 4)
-        expect(empty_board.grid[5][3]).to eq(1)
+        empty_board.place('X', 4)
+        expect(empty_board.grid[5][3]).to eq('X')
       end
 
       it 'returns the player id' do
-        expect(empty_board.place(1, 4)).to eq(1)
+        expect(empty_board.place('X', 4)).to eq('X')
       end
     end
 
@@ -24,17 +24,17 @@ describe Board do
 
       before do
         column_grid = Array.new(6) { Array.new(7, ' ') }
-        column_grid[5][3] = 1
-        column_grid[4][3] = 2
+        column_grid[5][3] = 'X'
+        column_grid[4][3] = 'O'
         column_board.instance_variable_set(:@grid, column_grid)
       end
       it 'places the piece on top of the column' do
-        column_board.place(1, 4)
-        expect(column_board.grid[3][3]).to eq(1)
+        column_board.place('X', 4)
+        expect(column_board.grid[3][3]).to eq('X')
       end
 
       it 'returns the player id' do
-        expect(column_board.place(1, 4)).to eq(1)
+        expect(column_board.place('X', 4)).to eq('X')
       end
     end
 
@@ -43,29 +43,29 @@ describe Board do
 
       before do
         full_grid = Array.new(6) { Array.new(7, ' ') }
-        full_grid[5][3] = 1
-        full_grid[4][3] = 2
-        full_grid[3][3] = 1
-        full_grid[2][3] = 2
-        full_grid[1][3] = 1
-        full_grid[0][3] = 2
+        full_grid[5][3] = 'X'
+        full_grid[4][3] = 'O'
+        full_grid[3][3] = 'X'
+        full_grid[2][3] = 'O'
+        full_grid[1][3] = 'X'
+        full_grid[0][3] = 'O'
         full_board.instance_variable_set(:@grid, full_grid)
       end
 
       it 'does not update the board' do
         full_grid = Array.new(6) { Array.new(7, ' ') }
-        full_grid[5][3] = 1
-        full_grid[4][3] = 2
-        full_grid[3][3] = 1
-        full_grid[2][3] = 2
-        full_grid[1][3] = 1
-        full_grid[0][3] = 2
-        full_board.place(1, 4)
+        full_grid[5][3] = 'X'
+        full_grid[4][3] = 'O'
+        full_grid[3][3] = 'X'
+        full_grid[2][3] = 'O'
+        full_grid[1][3] = 'X'
+        full_grid[0][3] = 'O'
+        full_board.place('X', 4)
         expect(full_board.grid).to eq(full_grid)
       end
 
       it 'returns nil' do
-        expect(full_board.place(1, 4)).to be_nil
+        expect(full_board.place('X', 4)).to be_nil
       end
     end
 
