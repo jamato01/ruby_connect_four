@@ -14,7 +14,7 @@ class Player
   private
 
   def player_input
-    puts "Pick a column, 1-7"
+    puts "Player #{id}, pick a column, 1-7"
     gets.chomp
   end
 end
