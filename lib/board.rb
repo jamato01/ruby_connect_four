@@ -13,7 +13,7 @@ class Board
     5.downto(0) do |row_index|
       if grid[row_index][column_index] == ' '
         grid[row_index][column_index] = piece
-        return piece
+        return { player_piece: piece, row: row_index, column: column_index }
       end
     end
     nil

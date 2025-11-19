@@ -20,8 +20,9 @@ describe Board do
         expect(empty_board.grid[5][3]).to eq('X')
       end
 
-      it 'returns the player id' do
-        expect(empty_board.place('X', 4)).to eq('X')
+      it 'returns a hash of the placed piece' do
+        placed_piece = { player_piece: 'X', row: 5, column: 3 }
+        expect(empty_board.place('X', 4)).to eq(placed_piece)
       end
     end
 
@@ -39,8 +40,9 @@ describe Board do
         expect(column_board.grid[3][3]).to eq('X')
       end
 
-      it 'returns the player id' do
-        expect(column_board.place('X', 4)).to eq('X')
+      it 'returns a hash of the placed piece' do
+        placed_piece = { player_piece: 'X', row: 3, column: 3 }
+        expect(column_board.place('X', 4)).to eq(placed_piece)
       end
     end
 
