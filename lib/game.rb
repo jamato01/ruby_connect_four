@@ -39,7 +39,9 @@ class Game
   end
 
   def game_win?
-    return false if last_move.nil?
+    return false if last_move.nil? # Initial case, last_move is nil
+
+    # Check for every possible win row
     if horizontal_check || vertical_check || right_diagonal_check  || left_diagonal_check
       true
     else
@@ -115,6 +117,7 @@ class Game
   end
 
   def final_message
+    # If we get here and game_win? is false, game_tie? is certainly true
     if game_win?
       puts "Congratulations! Player #{last_move[:player_piece]} wins the game."
     else
