@@ -3,6 +3,7 @@ class Board
   attr_reader :grid
 
   def initialize
+    # Board is a 6x7 grid of spaces
     @grid = Array.new(6) { Array.new(7, ' ') }
   end
 
@@ -10,6 +11,8 @@ class Board
     return nil if column.nil?
 
     column_index = column - 1
+
+    # Places piece in bottom of grid in selected column
     5.downto(0) do |row_index|
       if grid[row_index][column_index] == ' '
         grid[row_index][column_index] = piece
