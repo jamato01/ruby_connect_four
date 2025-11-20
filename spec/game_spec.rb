@@ -64,7 +64,7 @@ describe Game do
 
     context 'when the game is won in a single column' do
       before do
-        win_game.instance_variable_set(:@last_move, { player_piece: 'X', row: 2, column: 1 })
+        allow(win_game).to receive(:last_move).and_return({ player_piece: 'X', row: 2, column: 1 })
         column_grid  = Array.new(6) { Array.new(7, ' ') }
         column_grid[5][1] = 'X'
         column_grid[4][1] = 'X'
@@ -83,7 +83,7 @@ describe Game do
 
     context 'when the game is won in a single row' do
       before do
-        win_game.instance_variable_set(:@last_move, { player_piece: 'X', row: 5, column: 3 })
+        allow(win_game).to receive(:last_move).and_return({ player_piece: 'X', row: 5, column: 3 })
         row_grid  = Array.new(6) { Array.new(7, ' ') }
         row_grid[5][0] = 'X'
         row_grid[5][1] = 'X'
@@ -102,7 +102,7 @@ describe Game do
 
     context 'when the game is won by a down-left diagonal' do
       before do
-        win_game.instance_variable_set(:@last_move, { player_piece: 'O', row: 3, column: 1 })
+        allow(win_game).to receive(:last_move).and_return({ player_piece: 'O', row: 3, column: 1 })
         left_diagonal_grid  = Array.new(6) { Array.new(7, ' ') }
         left_diagonal_grid[5][0] = 'X'
         left_diagonal_grid[4][0] = 'X'
@@ -126,7 +126,7 @@ describe Game do
 
     context 'when the game is won by a up-right diagonal' do
       before do
-        win_game.instance_variable_set(:@last_move, { player_piece: 'X', row: 2, column: 3 })
+        allow(win_game).to receive(:last_move).and_return({ player_piece: 'X', row: 2, column: 3 })
         right_diagonal_grid  = Array.new(6) { Array.new(7, ' ') }
         right_diagonal_grid[5][0] = 'X'
         right_diagonal_grid[4][0] = 'X'
@@ -151,7 +151,7 @@ describe Game do
 
     context 'when the game is not won' do
       before do
-        win_game.instance_variable_set(:@last_move, { player_piece: 'X', row: 5, column: 0 })
+        allow(win_game).to receive(:last_move).and_return({ player_piece: 'X', row: 5, column: 0 })
         empty_grid = Array.new(6) { Array.new(7, ' ') }
         empty_grid[5][0] = 'X'
         allow(win_board).to receive(:grid).and_return(empty_grid)
@@ -164,7 +164,7 @@ describe Game do
 
     context 'when the game is not won and the board is full' do
       before do
-        win_game.instance_variable_set(:@last_move, { player_piece: 'X', row: 0, column: 0 })
+        allow(win_game).to receive(:last_move).and_return({ player_piece: 'X', row: 0, column: 0 })
         full_grid = [
           ['X','O','X','O','X','O','X'],
           ['X','O','X','O','X','O','X'],
@@ -188,8 +188,8 @@ describe Game do
     subject(:tie_game) { described_class.new(tie_player, tie_player, tie_board) }
 
     context 'when the game is not won and the board is full' do
-      before do 
-        tie_game.instance_variable_set(:@last_move, { player_piece: 'X', row: 0, column: 0 })
+      before do
+        allow(tie_game).to receive(:last_move).and_return({ player_piece: 'X', row: 0, column: 0 })
         full_grid = [
           ['X','O','X','O','X','O','X'],
           ['X','O','X','O','X','O','X'],
@@ -208,7 +208,7 @@ describe Game do
 
     context 'when the game board is not full' do
       before do
-        tie_game.instance_variable_set(:@last_move, { player_piece: 'X', row: 0, column: 0 })
+        allow(tie_game).to receive(:last_move).and_return({ player_piece: 'X', row: 0, column: 0 })
         not_full_grid = [
           ['X', ' ','X','O','X','O','X'],
           ['X','O','X','O','X','O','X'],
@@ -222,6 +222,46 @@ describe Game do
 
       it 'returns false' do
         expect(tie_game.game_tie?).to be false
+      end
+    end
+  end
+
+  describe '#final_message' do
+    let (:final_player) { double('final_player') }
+    let (:final_board) { double('final_board') }
+    subject(:final_game) { described_class.new(final_player, final_player, final_board) }
+    context 'When X wins the game' do
+      before do
+        allow(final_game).to receive(:last_move).and_return({ player_piece: 'X', row: 0, column: 0 })
+        allow(final_game).to receive(:game_win?).and_return(true)
+      end
+
+      it 'outputs correct phrase' do
+        x_win_phrase = "Congratulations! Player X wins the game.\n"
+        expect { final_game.final_message }.to output(x_win_phrase).to_stdout
+      end
+    end
+
+    context 'When O wins the game' do
+      before do
+        allow(final_game).to receive(:last_move).and_return({ player_piece: 'O', row: 0, column: 0 })
+        allow(final_game).to receive(:game_win?).and_return(true)
+      end
+
+      it 'outputs correct phrase' do
+        o_win_phrase = "Congratulations! Player O wins the game.\n"
+        expect { final_game.final_message }.to output(o_win_phrase).to_stdout
+      end
+    end
+
+    context 'When the game is tied' do
+      before do
+        allow(final_game).to receive(:game_win?).and_return(false)
+      end
+
+      it 'outputs correct phrase' do
+        tie_phrase = "The game is tied!\n"
+        expect { final_game.final_message }.to output(tie_phrase).to_stdout
       end
     end
   end
