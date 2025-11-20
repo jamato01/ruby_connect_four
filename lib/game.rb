@@ -7,6 +7,7 @@ class Game
     @o_player = player_two
     @current_player = x_player
     @board = new_board
+    @last_move = nil
   end
 
   def game_start
@@ -26,8 +27,8 @@ class Game
     loop do
       board.to_s
       player_input = player.verify_input
-      placed_piece = board.place(player.id, player_input)
-      if placed_piece
+      @last_move = board.place(player.id, player_input)
+      if @last_move
         switch_players
         break
       end
@@ -37,7 +38,19 @@ class Game
   end
 
   def game_win?
-    
+    if horizontal_check || vertical_check || right_diagonal_check || left_diagonal_check
+      true
+    else
+      false
+    end
+  end
+
+  def horizontal_check
+    current_row = @last_move[:row]
+    current_piece = @last_move[:player_piece]
+    full_row = board.grid[current_row].join
+    four_piece = Array.new(4, current_piece).join
+    full_row.include?(four_piece)
   end
 
   def game_tie?
