@@ -1,6 +1,6 @@
 # This class runs a Connect Four game
 class Game
-  attr_reader :x_player, :o_player, :board, :current_player
+  attr_reader :x_player, :o_player, :board, :current_player, :last_move
 
   def initialize(player_one = Player.new('X'), player_two = Player.new('O'), new_board = Board.new)
     @x_player = player_one
@@ -38,7 +38,7 @@ class Game
   end
 
   def game_win?
-    if horizontal_check || vertical_check || right_diagonal_check || left_diagonal_check
+    if horizontal_check || vertical_check || right_diagonal_check # || left_diagonal_check
       true
     else
       false
@@ -46,21 +46,43 @@ class Game
   end
 
   def horizontal_check
-    current_row = @last_move[:row]
-    current_piece = @last_move[:player_piece]
+    current_row = last_move[:row]
+    current_piece = last_move[:player_piece]
     full_row = board.grid[current_row].join
     four_piece = Array.new(4, current_piece).join
     full_row.include?(four_piece)
   end
 
   def vertical_check
-    current_column = @last_move[:column]
-    current_piece = @last_move[:player_piece]
+    current_column = last_move[:column]
+    current_piece = last_move[:player_piece]
     full_column = []
     6.times { |row| full_column << board.grid[row][current_column] }
     full_column = full_column.join
     four_piece = Array.new(4, current_piece).join
     full_column.include?(four_piece)
+  end
+
+  def get_right_diag
+    row = last_move[:row]
+    column = last_move[:column]
+    until row == 5 || column == 0
+      row += 1
+      column -= 1
+    end
+    diagonal = []
+    until row == -1 || column == 7
+      diagonal << board.grid[row][column]
+      row -= 1
+      column += 1
+    end
+    diagonal
+  end
+
+  def right_diagonal_check
+    current_piece = last_move[:player_piece]
+    four_piece = Array.new(4, current_piece).join
+    get_right_diag.join.include?(four_piece)
   end
 
   def game_tie?
