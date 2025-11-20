@@ -53,6 +53,16 @@ class Game
     full_row.include?(four_piece)
   end
 
+  def vertical_check
+    current_column = @last_move[:column]
+    current_piece = @last_move[:player_piece]
+    full_column = []
+    6.times { |row| full_column << board.grid[row][current_column] }
+    full_column = full_column.join
+    four_piece = Array.new(4, current_piece).join
+    full_column.include?(four_piece)
+  end
+
   def game_tie?
     
   end
