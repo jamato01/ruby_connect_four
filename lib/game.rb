@@ -12,6 +12,7 @@ class Game
 
   def game_start
     turn_order until game_win? || game_tie?
+    board.to_s
     final_message
   end
 
@@ -38,6 +39,7 @@ class Game
   end
 
   def game_win?
+    return false if last_move.nil?
     if horizontal_check || vertical_check || right_diagonal_check  || left_diagonal_check
       true
     else
@@ -108,11 +110,15 @@ class Game
   end
 
   def game_tie?
-    return false if board.grid.flatten.any?(' ')
+    return false if last_move.nil? || board.grid.flatten.any?(' ')
     true if !game_win?
   end
 
   def final_message
-
+    if game_win?
+      puts "Congratulations! Player #{last_move[:player_piece]} wins the game."
+    else
+      puts "The game is tied!"
+    end
   end
 end
