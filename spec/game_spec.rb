@@ -183,6 +183,46 @@ describe Game do
   end
 
   describe '#game_tie?' do
-    
+    let (:tie_player) { double('tie_player') }
+    let (:tie_board) { double('tie_board') }
+    subject(:tie_game) { described_class.new(tie_player, tie_player, tie_board) }
+
+    context 'when the game is not won and the board is full' do
+      before do 
+        tie_game.instance_variable_set(:@last_move, { player_piece: 'X', row: 0, column: 0 })
+        full_grid = [
+          ['X','O','X','O','X','O','X'],
+          ['X','O','X','O','X','O','X'],
+          ['O','X','O','X','O','X','O'],
+          ['O','X','O','X','O','X','O'],
+          ['X','O','X','O','X','O','X'],
+          ['X','O','X','O','X','O','X']
+        ]
+        allow(tie_board).to receive(:grid).and_return(full_grid)
+      end
+
+      it 'returns true' do
+        expect(tie_game.game_tie?).to be true
+      end
+    end
+
+    context 'when the game board is not full' do
+      before do
+        tie_game.instance_variable_set(:@last_move, { player_piece: 'X', row: 0, column: 0 })
+        not_full_grid = [
+          ['X', ' ','X','O','X','O','X'],
+          ['X','O','X','O','X','O','X'],
+          ['O','X','O','X','O','X','O'],
+          ['O','X','O','X','O','X','O'],
+          ['X','O','X','O','X','O','X'],
+          ['X','O','X','O','X','O','X']
+        ]
+        allow(tie_board).to receive(:grid).and_return(not_full_grid)
+      end
+
+      it 'returns false' do
+        expect(tie_game.game_tie?).to be false
+      end
+    end
   end
 end

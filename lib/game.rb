@@ -108,7 +108,8 @@ class Game
   end
 
   def game_tie?
-    
+    return false if board.grid.flatten.any?(' ')
+    true if !game_win?
   end
 
   def final_message
