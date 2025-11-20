@@ -38,7 +38,7 @@ class Game
   end
 
   def game_win?
-    if horizontal_check || vertical_check || right_diagonal_check # || left_diagonal_check
+    if horizontal_check || vertical_check || right_diagonal_check  || left_diagonal_check
       true
     else
       false
@@ -83,6 +83,28 @@ class Game
     current_piece = last_move[:player_piece]
     four_piece = Array.new(4, current_piece).join
     get_right_diag.join.include?(four_piece)
+  end
+
+  def get_left_diag
+    row = last_move[:row]
+    column = last_move[:column]
+    until row == 0 || column == 0
+      row -= 1
+      column -= 1
+    end
+    diagonal = []
+    until row == 6 || column == 7
+      diagonal << board.grid[row][column]
+      row += 1
+      column += 1
+    end
+    diagonal
+  end
+
+  def left_diagonal_check
+    current_piece = last_move[:player_piece]
+    four_piece = Array.new(4, current_piece).join
+    get_left_diag.join.include?(four_piece)
   end
 
   def game_tie?
