@@ -58,7 +58,128 @@ describe Game do
   end
 
   describe '#game_win?' do
+    let (:win_player) { double('win_player') }
+    let (:win_board) { double('win_board') }
+    subject(:win_game) { described_class.new(win_player, win_player, win_board) }
 
+    context 'when the game is won in a single column' do
+      before do
+        win_game.instance_variable_set(:@last_move, { player_piece: 'X', row: 2, column: 1 })
+        column_grid  = Array.new(6) { Array.new(7, ' ') }
+        column_grid[5][1] = 'X'
+        column_grid[4][1] = 'X'
+        column_grid[3][1] = 'X'
+        column_grid[2][1] = 'X'
+        column_grid[5][2] = 'O'
+        column_grid[4][2] = 'O'
+        column_grid[3][2] = 'O'
+        allow(win_board).to receive(:grid).and_return(column_grid)
+      end
+
+      it 'returns true' do
+        expect(win_game.game_win?).to be true
+      end
+    end
+
+    context 'when the game is won in a single row' do
+      before do
+        win_game.instance_variable_set(:@last_move, { player_piece: 'X', row: 5, column: 3 })
+        row_grid  = Array.new(6) { Array.new(7, ' ') }
+        row_grid[5][0] = 'X'
+        row_grid[5][1] = 'X'
+        row_grid[5][2] = 'X'
+        row_grid[5][3] = 'X'
+        row_grid[5][4] = 'O'
+        row_grid[5][5] = 'O'
+        row_grid[5][6] = 'O'
+        allow(win_board).to receive(:grid).and_return(row_grid)
+      end
+
+      it 'returns true' do
+        expect(win_game.game_win?).to be true
+      end
+    end
+
+    context 'when the game is won by a down-left diagonal' do
+      before do
+        win_game.instance_variable_set(:@last_move, { player_piece: 'O', row: 3, column: 1 })
+        left_diagonal_grid  = Array.new(6) { Array.new(7, ' ') }
+        left_diagonal_grid[5][0] = 'X'
+        left_diagonal_grid[4][0] = 'X'
+        left_diagonal_grid[4][1] = 'X'
+        left_diagonal_grid[3][2] = 'X'
+        left_diagonal_grid[5][2] = 'X'
+        left_diagonal_grid[4][3] = 'X'
+        left_diagonal_grid[5][1] = 'O'
+        left_diagonal_grid[3][0] = 'O'
+        left_diagonal_grid[2][0] = 'O'
+        left_diagonal_grid[3][1] = 'O'
+        left_diagonal_grid[4][2] = 'O'
+        left_diagonal_grid[5][3] = 'O'
+        allow(win_board).to receive(:grid).and_return(left_diagonal_grid)
+      end
+
+      it 'returns true' do
+        expect(win_game.game_win?).to be true
+      end
+    end
+
+    context 'when the game is won by a up-right diagonal' do
+      before do
+        win_game.instance_variable_set(:@last_move, { player_piece: 'X', row: 2, column: 3 })
+        right_diagonal_grid  = Array.new(6) { Array.new(7, ' ') }
+        right_diagonal_grid[5][0] = 'X'
+        right_diagonal_grid[4][0] = 'X'
+        right_diagonal_grid[4][1] = 'X'
+        right_diagonal_grid[3][2] = 'X'
+        right_diagonal_grid[2][3] = 'X'
+        right_diagonal_grid[5][4] = 'X'
+        right_diagonal_grid[4][4] = 'X'
+        right_diagonal_grid[5][1] = 'O'
+        right_diagonal_grid[5][2] = 'O'
+        right_diagonal_grid[4][2] = 'O'
+        right_diagonal_grid[5][3] = 'O'
+        right_diagonal_grid[4][3] = 'O'
+        right_diagonal_grid[3][3] = 'O'
+        allow(win_board).to receive(:grid).and_return(right_diagonal_grid)
+      end
+
+      it 'returns true' do
+        expect(win_game.game_win?).to be true
+      end
+    end
+
+    context 'when the game is not won' do
+      before do
+        win_game.instance_variable_set(:@last_move, { player_piece: 'X', row: 5, column: 0 })
+        empty_grid = Array.new(6) { Array.new(7, ' ') }
+        empty_grid[5][0] = 'X'
+        allow(win_board).to receive(:grid).and_return(empty_grid)
+      end
+
+      it 'returns false' do
+        expect(win_game.game_win?).to be false
+      end
+    end
+
+    context 'when the game is not won and the board is full' do
+      before do
+        win_game.instance_variable_set(:@last_move, { player_piece: 'X', row: 0, column: 0 })
+        full_grid = [
+          ['X','O','X','O','X','O','X'],
+          ['X','O','X','O','X','O','X'],
+          ['O','X','O','X','O','X','O'],
+          ['O','X','O','X','O','X','O'],
+          ['X','O','X','O','X','O','X'],
+          ['X','O','X','O','X','O','X']
+        ]
+        allow(win_board).to receive(:grid).and_return(full_grid)
+      end
+
+      it 'returns false' do
+        expect(win_game.game_win?).to be false
+      end
+    end
   end
 
   describe '#game_tie?' do
